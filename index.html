@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanu 💜</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4b0082,#7b2cbf,#c77dff);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+margin-top:30px;
+font-size:3rem;
+}
+
+#cake{
+font-size:140px;
+cursor:pointer;
+margin-top:60px;
+animation:swing 2s infinite ease-in-out;
+}
+
+@keyframes swing{
+0%{transform:rotate(-15deg);}
+50%{transform:rotate(15deg);}
+100%{transform:rotate(-15deg);}
+}
+
+.subtitle{
+margin-top:20px;
+font-size:20px;
+}
+
+.flower{
+position:fixed;
+top:-50px;
+font-size:30px;
+animation:fall 6s linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+50%{
+transform:translateY(50vh) rotate(20deg);
+}
+100%{
+transform:translateY(120vh) rotate(-20deg);
+}
+}
+
+.card-container{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:50px;
+}
+
+.card{
+width:250px;
+height:200px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.section{
+padding:30px;
+}
+
+.back-btn{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#c77dff;
+color:white;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+.bouquet{
+font-size:120px;
+margin:30px;
+}
+
+.envelope{
+font-size:120px;
+cursor:pointer;
+}
+
+#letterText{
+margin-top:20px;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+font-size:20px;
+line-height:1.8;
+}
+
+iframe{
+max-width:100%;
+border-radius:15px;
+}
+
+.sparkle{
+position:fixed;
+font-size:20px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100px);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="home">
+
+<h1>Happy Birthday Sanu 💜</h1>
+
+<p class="subtitle">
+Click the cake to open your surprise 🎂
+</p>
+
+<div id="cake">🎂</div>
+
+<div id="giftOptions" class="hidden">
+
+<h2 style="margin-top:40px;">Made Just For You 💜</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="showSection('flowerSection')">
+🌸 Favourite Flower
+</div>
+
+<div class="card" onclick="showSection('memorySection')">
+📸 Our Memories
+</div>
+
+<div class="card" onclick="showSection('letterSection')">
+💌 Love Letter
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- FLOWER -->
+
+<div id="flowerSection" class="section hidden">
+
+<button class="back-btn" onclick="goHome()">
+← Go Back
+</button>
+
+<h1>Your Favourite Flower 💜</h1>
+
+<div class="bouquet">💐</div>
+
+<p style="margin-bottom:20px;">
+Just like these flowers, you make every day beautiful.
+</p>
+
+<iframe
+width="700"
+height="400"
+src="YOUR_YOUTUBE_LINK_HERE"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<!-- MEMORIES -->
+
+<div id="memorySection" class="section hidden">
+
+<button class="back-btn" onclick="goHome()">
+← Go Back
+</button>
+
+<h1>Our Memories Together 📸</h1>
+
+<div class="gallery">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+<img src="photo7.jpg">
+<img src="photo8.jpg">
+<img src="photo9.jpg">
+<img src="photo10.jpg">
+
+</div>
+
+</div>
+
+<!-- LETTER -->
+
+<div id="letterSection" class="section hidden">
+
+<button class="back-btn" onclick="goHome()">
+← Go Back
+</button>
+
+<h1>💌 Open My Letter</h1>
+
+<div class="envelope" onclick="startTyping()">
+✉️
+</div>
+
+<p id="letterText"></p>
+
+</div>
+
+<script>
+
+const letter=
+`WRITE_YOUR_LETTER_HERE`;
+
+let index=0;
+
+document.getElementById("cake").addEventListener("click",()=>{
+
+for(let i=0;i<40;i++){
+
+let flower=document.createElement("div");
+
+flower.classList.add("flower");
+
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},6000);
+
+}
+
+setTimeout(()=>{
+document.getElementById("giftOptions")
+.classList.remove("hidden");
+},3000);
+
+});
+
+function showSection(id){
+
+document.getElementById("home")
+.classList.add("hidden");
+
+document.getElementById("flowerSection")
+.classList.add("hidden");
+
+document.getElementById("memorySection")
+.classList.add("hidden");
+
+document.getElementById("letterSection")
+.classList.add("hidden");
+
+document.getElementById(id)
+.classList.remove("hidden");
+
+}
+
+function goHome(){
+
+document.getElementById("home")
+.classList.remove("hidden");
+
+document.getElementById("flowerSection")
+.classList.add("hidden");
+
+document.getElementById("memorySection")
+.classList.add("hidden");
+
+document.getElementById("letterSection")
+.classList.add("hidden");
+
+}
+
+function startTyping(){
+
+let text=document.getElementById("letterText");
+
+text.innerHTML="";
+
+index=0;
+
+function type(){
+
+if(index<letter.length){
+
+text.innerHTML+=letter.charAt(index);
+
+index++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+type();
+
+}
+
+setInterval(()=>{
+
+let sparkle=document.createElement("div");
+
+sparkle.classList.add("sparkle");
+
+sparkle.innerHTML="💜";
+
+sparkle.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>{
+sparkle.remove();
+},4000);
+
+},500);
+
+</script>
+
+</body>
+</html>
